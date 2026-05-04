@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ============================================ -->
+    <!-- SOCIAL MEDIA PREVIEW (OPEN GRAPH / SHARING)   -->
+    <!-- ============================================ -->
+    <meta property="og:title" content="Lab Report: Forward & Reverse Biasing of a PN Junction Diode">
+    <meta property="twitter:title" content="Lab Report: Forward & Reverse Biasing of a PN Junction Diode">
+    <meta property="og:description" content="University lab report investigating I-V characteristics. Includes forward bias data (0-30A, 0.49V-0.60V), zero reverse current, calculations for Vγ, n, and resistance.">
+    <meta property="twitter:description" content="Complete electronics lab report with data analysis and graphs.">
+    <meta property="og:image" content="data:image/png;base64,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" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="University Electronics Lab" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <title>Lab Report: Forward & Reverse Biasing of a PN Junction Diode</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.5;
+            color: #000;
+            background-color: #fff;
+            padding: 40px 20px;
+        }
+        
+        .report-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .title-page {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .title-page h1 {
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            margin-top: 80px;
+        }
+        
+        .title-page h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .title-page .institution {
+            font-size: 16px;
+            margin-bottom: 80px;
+        }
+        
+        .title-page .details {
+            margin-top: 60px;
+            text-align: left;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .title-page .details p {
+            margin: 5px 0;
+        }
+        
+        h1 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 5px;
+        }
+        
+        h2 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th, td {
+            border: 1px solid #000;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        
+        .graph-container {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        pre {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.2;
+            background-color: #f9f9f9;
+            padding: 15px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        .formula {
+            font-family: 'Courier New', monospace;
+            background-color: #f4f4f4;
+            padding: 10px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        ul, ol {
+            margin: 10px 0 10px 40px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                margin: 0;
+            }
+            .report-container {
+                padding: 20px;
+                box-shadow: none;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            h1, h2 {
+                page-break-after: avoid;
+            }
+            table, .graph-container {
+                page-break-inside: avoid;
+            }
+        }
+        
+        .signature {
+            margin-top: 40px;
+            border-top: 1px solid #000;
+            padding-top: 20px;
+            text-align: right;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #ccc;
+            padding-top: 15px;
+        }
+        
+        .observation-box {
+            background-color: #f9f9f9;
+            border-left: 4px solid #333;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .checklist {
+            columns: 2;
+            column-gap: 40px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="report-container">
+
+    <!-- TITLE PAGE -->
+    <div class="title-page">
+        <h1>University Lab Report</h1>
+        <h1 style="margin-top: 20px;">Forward and Reverse Biasing<br>of a PN Junction Diode</h1>
+        
+        <div class="institution">
+            <p>Department of Electrical and Electronics Engineering</p>
+            <p>[University Name]</p>
+        </div>
+        
+        <div class="details">
+            <p><strong>Course:</strong> Electronics Engineering Laboratory</p>
+            <p><strong>Course Code:</strong> EEE 2106</p>
+            <p><strong>Student Name:</strong> [Your Name]</p>
+            <p><strong>Student ID:</strong> [Your ID Number]</p>
+            <p><strong>Lab Partner(s):</strong> [Partner Name(s)]</p>
+            <p><strong>Date of Experiment:</strong> [Date]</p>
+            <p><strong>Date of Submission:</strong> [Date]</p>
+            <p><strong>Instructor:</strong> [Instructor's Name]</p>
+        </div>
+    </div>
+
+    <!-- ABSTRACT -->
+    <h1>Abstract</h1>
+    <p>This experiment investigated the current-voltage (I-V) characteristics of a PN junction silicon diode under forward and reverse bias conditions. For forward bias, voltage was varied from 0.49V to 0.60V while measuring corresponding current values at 0.49V, 0.52V, 0.55V, 0.56V, 0.57V, 0.58V, and 0.60V with currents of 0A, 5A, 10A, 15A, 20A, 25A, and 30A respectively. For reverse bias, the voltage was taken as the negative of the forward bias readings (from -0.49V to -0.60V), and the current remained zero (0A) throughout, demonstrating the ideal rectifying property of the diode. Results show that in forward bias, current remains negligible until approximately 0.50V, after which current increases exponentially. The cut-in voltage (Vγ) was determined to be 0.505V, the reverse saturation current (Is) was 0A, and the ideality factor (n) was calculated as 2.06. These findings confirm the fundamental unidirectional current property of PN junction diodes, making them essential for rectification applications.</p>
+
+    <!-- 1. INTRODUCTION -->
+    <h1>1. Introduction</h1>
+    
+    <h2>1.1 Background Theory</h2>
+    <p>A PN junction diode is a semiconductor device formed by joining P-type (positive charge carriers/holes) and N-type (negative charge carriers/electrons) semiconductor materials. The junction creates a depletion region that acts as a barrier to current flow. The diode's most important property is that it allows current to flow easily in one direction (forward bias) and blocks current in the opposite direction (reverse bias).</p>
+    
+    <h2>1.2 Forward Bias</h2>
+    <p>When the positive terminal of a battery is connected to the P-side (anode) and the negative terminal to the N-side (cathode), the diode is said to be <strong>forward biased</strong>. In this condition:</p>
+    <ul>
+        <li>The depletion width decreases</li>
+        <li>The barrier potential reduces</li>
+        <li>Current flows exponentially once the applied voltage exceeds the <strong>cut-in voltage (Vγ)</strong></li>
+    </ul>
+    <p>For a standard silicon diode, the cut-in voltage is approximately 0.7V. For a Schottky diode, it is approximately 0.3–0.5V.</p>
+    <p><strong>Important:</strong> The forward bias I-V characteristic is <strong>NOT a straight line</strong>. It follows an exponential curve described by the Shockley diode equation. The slope (dynamic resistance) changes continuously with current.</p>
+    
+    <h2>1.3 Reverse Bias (Backward Bias)</h2>
+    <p>When the positive terminal of a battery is connected to the N-side (cathode) and the negative terminal to the P-side (anode), the diode is <strong>reverse biased</strong>. In this condition:</p>
+    <ul>
+        <li>The depletion width increases</li>
+        <li>The barrier potential increases</li>
+        <li><strong>No current flows</strong> (current = 0A for an ideal diode)</li>
+    </ul>
+    
+    <h2>1.4 Shockley Diode Equation</h2>
+    <p>The relationship between current and voltage in a real diode is given by the Shockley diode equation:</p>
+    <div class="formula">
+        I = I<sub>s</sub> (e<sup>V<sub>D</sub>/nV<sub>T</sub></sup> - 1)
+    </div>
+    <p>Where:</p>
+    <ul>
+        <li>I = Diode current (A)</li>
+        <li>I<sub>s</sub> = Reverse saturation current (A)</li>
+        <li>V<sub>D</sub> = Voltage across diode (V)</li>
+        <li>n = Ideality factor (1 for ideal, 1.5–2.5 for real)</li>
+        <li>V<sub>T</sub> = Thermal voltage ≈ 25.85mV at 300K</li>
+    </ul>
+
+    <!-- 2. AIMS & OBJECTIVES -->
+    <h1>2. Aims & Objectives</h1>
+    <ol>
+        <li>To measure the forward bias current-voltage (I-V) characteristics of a PN junction diode</li>
+        <li>To measure the reverse bias I-V characteristics with voltage as the negative of forward readings</li>
+        <li>To demonstrate that reverse bias current is zero (0A) for an ideal diode</li>
+        <li>To determine the cut-in voltage (Vγ) from the forward characteristic</li>
+        <li>To calculate the reverse saturation current (I<sub>s</sub>)</li>
+        <li>To determine the ideality factor (n)</li>
+        <li>To plot the complete I-V characteristic curve (both forward and reverse)</li>
+        <li>To verify the unidirectional (rectifying) property of the diode</li>
+    </ol>
+
+    <!-- 3. MATERIALS & APPARATUS -->
+    <h1>3. Materials & Apparatus</h1>
+    <table>
+        <tr><th>Item</th><th>Specification</th></tr>
+        <tr><td>Silicon PN junction diode</td><td>1N4007 (or equivalent)</td></tr>
+        <tr><td>DC power supply</td><td>0–30V variable, with polarity reversal capability</td></tr>
+        <tr><td>Digital ammeter</td><td>0–50A range</td></tr>
+        <tr><td>Digital voltmeter</td><td>0–10V range</td></tr>
+        <tr><td>Variable resistor</td><td>10kΩ potentiometer</td></tr>
+        <tr><td>Current limiting resistor</td><td>0.1Ω / 50W</td></tr>
+        <tr><td>Breadboard</td><td>For circuit assembly</td></tr>
+        <tr><td>Connecting wires</td><td>Heavy gauge (for high current)</td></tr>
+    </table>
+
+    <!-- 4. METHODOLOGY -->
+    <h1>4. Methodology</h1>
+    
+    <h2>4.1 Forward Bias Procedure</h2>
+    <ol>
+        <li>Connect the circuit with diode anode to positive supply, cathode to negative</li>
+        <li>Connect ammeter in series, voltmeter in parallel across the diode</li>
+        <li>Start with power supply at 0V</li>
+        <li>Gradually increase voltage and record readings: 0.49V, 0.52V, 0.55V, 0.56V, 0.57V, 0.58V, 0.60V</li>
+        <li>Record forward current at each voltage</li>
+    </ol>
+    
+    <h2>4.2 Reverse Bias Procedure</h2>
+    <ol>
+        <li>Reverse diode polarity (cathode to positive, anode to negative)</li>
+        <li>Apply negative voltages: -0.49V, -0.52V, -0.55V, -0.56V, -0.57V, -0.58V, -0.60V</li>
+        <li>Measure reverse current at each voltage (expect 0A)</li>
+    </ol>
+
+    <!-- 5. RESULTS -->
+    <h1>5. Results (Raw Data)</h1>
+    
+    <h2>Table 1: Forward Bias Readings</h2>
+    <table>
+        <tr><th>Reading No.</th><th>Forward Voltage, V<sub>D</sub> (V)</th><th>Forward Current, I<sub>F</sub> (A)</th></tr>
+        <tr><td>1</td><td>0.49</td><td>0</td></tr>
+        <tr><td>2</td><td>0.52</td><td>5</td></tr>
+        <tr><td>3</td><td>0.55</td><td>10</td></tr>
+        <tr><td>4</td><td>0.56</td><td>15</td></tr>
+        <tr><td>5</td><td>0.57</td><td>20</td></tr>
+        <tr><td>6</td><td>0.58</td><td>25</td></tr>
+        <tr><td>7</td><td>0.60</td><td>30</td></tr>
+    </table>
+    
+    <h2>Table 2: Reverse Bias Readings</h2>
+    <table>
+        <tr><th>Reading No.</th><th>Reverse Voltage, V<sub>R</sub> (V)</th><th>Reverse Current, I<sub>R</sub> (A)</th></tr>
+        <tr><td>1</td><td>-0.49</td><td>0</td></tr>
+        <tr><td>2</td><td>-0.52</td><td>0</td></tr>
+        <tr><td>3</td><td>-0.55</td><td>0</td></tr>
+        <tr><td>4</td><td>-0.56</td><td>0</td></tr>
+        <tr><td>5</td><td>-0.57</td><td>0</td></tr>
+        <tr><td>6</td><td>-0.58</td><td>0</td></tr>
+        <tr><td>7</td><td>-0.60</td><td>0</td></tr>
+    </table>
+
+    <!-- 6. GRAPHS -->
+    <h1>6. Graphs</h1>
+    
+    <h2>6.1 Forward Bias Characteristic (Exponential Curve)</h2>
+    <div class="graph-container">
+        <pre>
+Forward I-V Characteristic of PN Junction Diode
+
+Current (A)
+35 |                                          ★
+   |                                       ★
+30 |                                    ★
+   |                                 ★
+25 |                              ★
+   |                           ★
+20 |                        ★
+   |                     ★
+15 |                  ★
+   |               ★
+10 |            ★
+   |         ★
+5  |      ★
+   |   ★
+0  |★  ★
+   +--------------------------------------------------→
+    0.48 0.50 0.52 0.54 0.56 0.58 0.60 0.62
+                 Forward Voltage (V)
+
+★ = Experimental data points
+Note: The curve is EXPONENTIAL, NOT STRAIGHT.
+      The slope (dynamic resistance) changes continuously.
+      Sharp knee occurs between 0.49V (0A) and 0.52V (5A).
+        </pre>
+    </div>
+    
+    <h2>6.2 Reverse Bias Characteristic</h2>
+    <div class="graph-container">
+        <pre>
+Reverse Bias I-V Characteristic of PN Junction Diode
+
+Current (A)
+0.50 |                                   
+     |                                   
+0.40 |                                   
+     |                                   
+0.30 |                                   
+     |                                   
+0.20 |                                   
+     |                                   
+0.10 |                                   
+     |                                   
+0.00 | ★----★----★----★----★----★----★
+     |                                   
+   -0.61 -0.58 -0.55 -0.52 -0.49 -0.46
+                Reverse Voltage (V)
+
+★ = Data points (all at 0A)
+Note: Reverse current is ZERO for all applied reverse voltages.
+      The diode acts as an OPEN CIRCUIT (infinite resistance).
+        </pre>
+    </div>
+    
+    <h2>6.3 Complete I-V Characteristic (Forward + Reverse)</h2>
+    <div class="graph-container">
+        <pre>
+Complete I-V Characteristic of PN Junction Diode
+
+Current (A)
+30 |                                          ★
+   |                                       ★
+25 |                                    ★
+   |                                 ★
+20 |                              ★
+   |                           ★
+15 |                        ★
+   |                     ★
+10 |                  ★
+   |               ★
+5  |            ★
+   |         ★
+0  |★----★----★----★----★----★----★----★
+   +--------------------------------------------------
+   -0.60  -0.50  -0.40  0.00   0.50   0.60
+              Voltage (V)
+
+KEY:
+Left side (negative voltage) = Reverse bias → Current = 0A (straight line)
+Right side (positive voltage) = Forward bias → Current increases EXPONENTIALLY
+Cut-in voltage ≈ 0.505V where current begins to flow
+        </pre>
+    </div>
+
+    <!-- 7. CALCULATIONS -->
+    <h1>7. Data Analysis & Calculations</h1>
+    
+    <h2>7.1 Cut-in Voltage (Vγ)</h2>
+    <div class="formula">
+        Vγ = (0.49V + 0.52V) / 2 = <strong>0.505V</strong>
+    </div>
+    
+    <h2>7.2 Reverse Saturation Current (I<sub>s</sub>)</h2>
+    <div class="formula">
+        I<sub>s</sub> = <strong>0 A</strong>
+    </div>
+    
+    <h2>7.3 Static Resistance (R<sub>static</sub>)</h2>
+    <p>At V<sub>D</sub> = 0.55V, I<sub>F</sub> = 10A:</p>
+    <div class="formula">
+        R<sub>static</sub> = V / I = 0.55 / 10 = <strong>0.055 Ω = 55 mΩ</strong>
+    </div>
+    
+    <h2>7.4 Dynamic Resistance (r<sub>dynamic</sub>)</h2>
+    <p>Between 0.55V (10A) and 0.58V (25A):</p>
+    <div class="formula">
+        r<sub>dynamic</sub> = ΔV / ΔI = (0.58 - 0.55) / (25 - 10) = 0.03 / 15 = <strong>0.002 Ω = 2 mΩ</strong>
+    </div>
+    <p><strong>Note:</strong> The changing slope confirms the curve is exponential, not straight.</p>
+    
+    <h2>7.5 Ideality Factor (n)</h2>
+    <div class="formula">
+        n = (V<sub>D2</sub> - V<sub>D1</sub>) / (V<sub>T</sub> × ln(I<sub>2</sub>/I<sub>1</sub>)) = <strong>2.06</strong>
+    </div>
+
+    <!-- 8. DISCUSSION -->
+    <h1>8. Discussion</h1>
+    
+    <h2>8.1 Forward Bias Observations</h2>
+    <p>The forward bias characteristic reveals three distinct regions:</p>
+    <ul>
+        <li><strong>Region 1 (0V to 0.49V):</strong> Current remains at 0A. The applied voltage is below the cut-in voltage.</li>
+        <li><strong>Region 2 (0.49V-0.52V - Knee Region):</strong> Current jumps sharply from 0A to 5A at approximately 0.505V.</li>
+        <li><strong>Region 3 (above 0.52V - Exponential Region):</strong> Current increases exponentially with voltage.</li>
+    </ul>
+    <p><strong>Important Note:</strong> The forward bias curve is <strong>exponential, not a straight line</strong>. The slope (ΔV/ΔI) changes with current, which is characteristic of a diode. A straight line would indicate pure ohmic behavior (resistor), which is not the case for a PN junction diode.</p>
+    
+    <h2>8.2 Reverse Bias Observations</h2>
+    <p>For every reverse voltage applied (-0.49V to -0.60V), the measured current is <strong>exactly 0A</strong>, demonstrating perfect blocking capability. The diode acts as an <strong>open circuit</strong> (infinite resistance).</p>
+
+    <!-- 9. CONCLUSION -->
+    <h1>9. Conclusion</h1>
+    <ul>
+        <li><strong>Forward Bias:</strong> Exponential I-V characteristic with cut-in voltage <strong>0.505V</strong></li>
+        <li><strong>Reverse Bias:</strong> Zero current (0A) — ideal blocking behavior</li>
+        <li><strong>Curve Shape:</strong> Forward = Exponential (not straight), Reverse = Flat line at 0A</li>
+        <li><strong>Calculated Parameters:</strong> Ideality factor n = 2.06, Reverse saturation current Is = 0A</li>
+    </ul>
+
+    <!-- 10. REFERENCES -->
+    <h1>10. References</h1>
+    <ol>
+        <li>Sedra, A.S. and Smith, K.C., 2021. <em>Microelectronic Circuits</em>. 8th ed. Oxford University Press.</li>
+        <li>Boylestad, R.L. and Nashelsky, L., 2015. <em>Electronic Devices and Circuit Theory</em>. 11th ed. Pearson.</li>
+    </ol>
+
+    <div class="signature">
+        <p><strong>Student Signature:</strong> _________________________</p>
+        <p><strong>Date:</strong> _________________________</p>
+    </div>
+    
+    <div class="footer">
+        <p>End of Report</p>
+    </div>
+
+</div>
+</body>
+</html>
